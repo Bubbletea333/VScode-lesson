@@ -2,7 +2,7 @@ import random
 import tkinter as tk
 
 choices=["rock","paper","scissors"]
-computer=0
+computer=""
 player=0
 player_score=0
 computer_score=0
@@ -90,11 +90,11 @@ root.title("Rock Paper Scissors game 🗿📄✂️")
 label1 = tk.Label(root, text="grand championship of Rock Paper Scissors")
 label1.pack()
 
-button1=tk.Button(root, text="Rock", width=20, height=2, command=lambda :play())
+button1=tk.Button(root, text="Rock", width=20, height=2, command=lambda :rock())
 button1.pack(pady=5)#pady is for adding gaps between other widgets below it
-button2=tk.Button(root, text="Paper", width=20, height=2, command=lambda :play())
+button2=tk.Button(root, text="Paper", width=20, height=2, command=lambda :paper())
 button2.pack(pady=5)
-button3=tk.Button(root, text="Scissors", width=20, height=2, command=lambda :play())
+button3=tk.Button(root, text="Scissors", width=20, height=2, command=lambda :scissors())
 button3.pack(pady=5)
 
 label2 = tk.Label(root, text="")#This is to show what the enemy chose
