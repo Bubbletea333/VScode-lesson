@@ -11,49 +11,72 @@ winner=""
 
 def rock():
     computer=(random.choice(choices))
+    label2.config(text=f"enemy chose= {computer}")
     print(f"your enemy choose {computer}")
     if computer=="paper":
         global computer_score 
         computer_score += 1
         print("your enemy won")
+        winner="enemy"
+        label3.config(text=f"{winner} has won!!!🥳")
     if computer=="scissors":
         global player_score 
         player_score += 1
         print("you won")
+        winner="player"
+        label3.config(text=f"{winner} has won!!!🥳")
     if computer=="rock":
         print("It's a tie")
+        label3.config(text="it's as tie!!!😵")
+    label4.config(text=f"Player score= {player_score} Enemy score= {computer_score}")
+        
 
 def paper():
     computer=(random.choice(choices))
+    label2.config(text=f"enemy chose= {computer}")
     print(f"your enemy choose {computer}")
     if computer=="scissors":
         global computer_score 
         computer_score += 1
         print("your enemy won")
+        winner="enemy"
+        label3.config(text=f"{winner} has won!!!🥳")
     if computer=="rock":
         global player_score 
         player_score += 1
         print("you won")
+        winner="player"
+        label3.config(text=f"{winner} has won!!!🥳")
     if computer=="paper":
         print("it's a tie")
+        label3.config(text="it's as tie!!!😵")
+    label4.config(text=f"Player score= {player_score} Enemy score= {computer_score}")
 
 def scissors():
     computer=(random.choice(choices))
+    label2.config(text=f"enemy chose= {computer}")
     print(f"your enemy choose {computer}")
     if computer=="rock":
         global computer_score 
         computer_score += 1
         print("your enemy won")
+        winner="enemy"
+        label3.config(text=f"{winner} has won!!!🥳")
     if computer=="paper":
         global player_score 
         player_score += 1
         print("you won")
+        winner="player"
+        label3.config(text=f"{winner} has won!!!🥳")        
     if computer=="scissors":
         print("it's a tie")
+        label3.config(text="it's as tie!!!😵")
+    label4.config(text=f"Player score= {player_score} Enemy score= {computer_score}")
 
 print("welcome to the grand championship of Rock Paper Scissors🗿📄✂️")
 print("\nyou need to win 3 points so you can win")
 print("\nso let's the show begin")
+
 
 def play():
     
@@ -71,18 +94,6 @@ def play():
             scissors()
         else:
             print("please write it correctly😡")
-
-    if player_score == winning_score:
-        winner = "player"
-        print("\n🏆 Congratulations! You are the champion!")
-
-    else:
-        winner = "enemy"
-        print("\n The Enemy wins the championship!")
-
-    label2.config(text=f"enemy chose= {computer}")
-    label3.config(text=f"{winner} has won the championship!!!🥳")
-    label4.config(text=f"Player score= {player_score} Enemy score= {computer_score}")
 
 root = tk.Tk()
 root.title("Rock Paper Scissors game 🗿📄✂️")
@@ -111,3 +122,5 @@ root.mainloop()
 #The labels are updated only **after** the loop finishes—when someone reaches 3 points (`label updates`). Also, the `rock()`, `paper()`, and `scissors()` functions aren’t connected to the buttons; the button commands call only `play()`.
 
 #To make this work as a GUI, have each button pass its choice to a function that plays **one round** and updates the labels. Avoid `input()` and the long `while` loop in the button callback. One more issue: the strategy functions’ `computer` variables are local, so the label currently reads the unchanged global value `0`, not the computer’s choice.
+
+#Before, I didn't know what is the use of label config in the code but now I know that label config is used for display text in the tkinter by giving the the label empty text then when you can find a perfect place to display it you can use the config below the line that triggers the correct output. 
