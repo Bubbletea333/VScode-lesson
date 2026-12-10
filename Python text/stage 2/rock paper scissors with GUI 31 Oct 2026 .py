@@ -29,7 +29,7 @@ def rock():
         print("It's a tie")
         label3.config(text="it's as tie!!!😵")
     label4.config(text=f"Player score= {player_score} Enemy score= {computer_score}")
-        
+
 
 def paper():
     computer=(random.choice(choices))
